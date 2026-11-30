@@ -129,7 +129,7 @@ public class ListeChainee {
   }
 
   public void insereCourant(Object o) {
-
+    
   }
 
 }
