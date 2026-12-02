@@ -1,5 +1,3 @@
-
-
 public class Main {
   public static void main(String[] args) {
 
@@ -28,7 +26,7 @@ public class Main {
     System.out.println("initialisation avec ajouteQueue");
     i = 0;
     while (i < args.length) {
-      // lc2.ajouteQueue(args[i]);
+      lc2.ajouteQueue(args[i]);
       i++;
     }
 
@@ -44,12 +42,13 @@ public class Main {
 
     // retrait de la tete de lc
     lc.retireTete();
+
     System.out.println("Affichage de lc apres retrait de lc.tete");
     System.out.println("lc : " + lc);
     System.out.println();
 
     // retrait de la queue de lc2
-    // lc2.retireQueue();
+    lc2.retireQueue();
 
     System.out.println("Affichage de lc2 et lc3 apres retrait de lc2.queue");
     System.out.println("lc2 : " + lc2);
@@ -57,6 +56,23 @@ public class Main {
     System.out.println();
 
     // retrait de la 3eme cellule de lc3
-    // A ecrire lorsque retireCourant() sera implementee
+    lc3.razCourant();
+    lc3.suivant();
+    lc3.suivant();
+    lc3.retireCourant();
+
+    System.out.println("Affichage de lc2 et lc3 apres retrait de la 3eme cellule de lc3");
+    System.out.println("lc2 : " + lc2);
+    System.out.println("lc3 : " + lc3);
+    System.out.println();
+
+    // affichage d'une cellule a partir de son rang
+    System.out.println("Affichage de la 2eme cellule de lc3");
+    System.out.println(lc3.celluleAuRang(2));
+    System.out.println();
+
+    // recherche du rang d'une cellule a partir de son contenu
+    System.out.println("Recherche du rang de B dans lc3");
+    System.out.println(lc3.rangCellule("B"));
   }
 }

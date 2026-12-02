@@ -11,15 +11,15 @@ public class ListeChainee {
   }
 
   public ListeChainee(Cellule tete) {
-    this.tete = tete;
-    this.courant = tete;
-    this.queue = tete;
-    
-    if (tete != null) {
-      while (this.queue.getSuivant() != null) {
-        this.queue = this.queue.getSuivant();
-      }
+    this.tete = null;
+    this.queue = null;
+    this.courant = null;
+    Cellule t = tete;
+    while (t != null) {
+      this.ajouteQueue(t.getContenu());
+      t = t.getSuivant();
     }
+    this.razCourant();
   }
 
 
@@ -56,11 +56,22 @@ public class ListeChainee {
     return this.tete.getContenu();
   }
 
+  public Object enQueue() {
+    if (this.queue == null) {
+      return null;
+    }
+    return this.queue.getContenu();
+  }
+
   public Object enCourant() {
     if (this.courant == null) {
       return null;
     }
     return this.courant.getContenu();
+  }
+
+  public void setCourant(Cellule c_courant) {
+    this.courant = c_courant;
   }
 
   public void ajouteTete(Object o_tete) {
@@ -119,6 +130,7 @@ public class ListeChainee {
     if (this.courant.getSuivant() == null) {
       this.tete = null;
       this.queue = null;
+      this.courant = null;
     } else {
       while (this.courant.getSuivant().getSuivant() != null) {
         this.courant = this.courant.getSuivant();
@@ -129,7 +141,75 @@ public class ListeChainee {
   }
 
   public void insereCourant(Object o) {
-    
+    if (this.courant == null) {
+      this.ajouteQueue(o);
+      return;
+    }
+
+    if (this.courant == this.tete) {
+      this.ajouteTete(o);
+      return;
+    }
+
+    Cellule t = this.tete;
+
+    while (t.getSuivant() != this.courant) {
+      t = t.getSuivant();
+    }
+
+    Cellule nouvelle = new Cellule(o);
+    nouvelle.setSuivant(this.courant);
+    t.setSuivant(nouvelle);
+  }
+
+public void retireCourant() {
+    if (this.courant == null) {
+      return;
+    }
+    if (this.courant == this.tete) {
+      this.retireTete();
+      return;
+    }
+    Cellule t = this.tete;
+    while (t.getSuivant() != this.courant) {
+      t = t.getSuivant();
+    }
+    t.setSuivant(this.courant.getSuivant());
+    if (t.getSuivant() == null) {
+      this.queue = t;
+    }
+    this.razCourant();
+  }
+
+  public Cellule celluleAuRang(int rang) {
+    if (rang < 1) {
+      return null;
+    }
+
+    Cellule t = this.tete;
+    int i = 1;
+
+    while (t != null && i < rang) {
+      t = t.getSuivant();
+      i++;
+    }
+
+    return t;
+  }
+
+  public int rangCellule(Object o) {
+    Cellule t = this.tete;
+    int i = 1;
+
+    while (t != null) {
+      if (java.util.Objects.equals(t.getContenu(), o)) {
+        return i;
+      }
+      t = t.getSuivant();
+      i++;
+    }
+
+    return -1;
   }
 
 }
