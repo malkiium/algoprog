@@ -178,7 +178,7 @@ public void retireCourant() {
     if (t.getSuivant() == null) {
       this.queue = t;
     }
-    this.razCourant();
+    this.courant = t;
   }
 
   public Cellule celluleAuRang(int rang) {

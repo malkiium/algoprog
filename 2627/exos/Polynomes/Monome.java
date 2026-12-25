@@ -11,15 +11,15 @@ public class Monome {
 
     public Monome() {
         Scanner sc = new Scanner(System.in);
-	System.out.print("Coefficient du monome : ");
-	coeff = sc.nextDouble();
-	System.out.print("Exposant du monome : ");
-	do {
-	    exposant = sc.nextInt();
-	    if (exposant < 0) {
-		System.out.println("L'exposant doit etre positif.");
-	    }
-	} while(exposant<0);
+		System.out.print("Coefficient du monome : ");
+		coeff = sc.nextDouble();
+		System.out.print("Exposant du monome : ");
+		do {
+			exposant = sc.nextInt();
+			if (exposant < 0) {
+			System.out.println("L'exposant doit etre positif.");
+			}
+		} while(exposant<0);
     }
 
     public Monome(double _coeff, int _exposant) {
@@ -112,13 +112,6 @@ public class Monome {
 	double val = m.valeur(2);
 
 	System.out.println("m(2) = "+val);
-
-	try {
-	    Monome mm = m.addMonome(mprime);
-	}
-	catch (MonomeException me) {
-	    me.printStackTrace();
-	}
 
     }
 
