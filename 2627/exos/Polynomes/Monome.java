@@ -10,7 +10,7 @@ public class Monome {
     protected int exposant;
 
     public Monome() {
-        Scanner sc = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in); 
 		System.out.print("Coefficient du monome : ");
 		coeff = sc.nextDouble();
 		System.out.print("Exposant du monome : ");
